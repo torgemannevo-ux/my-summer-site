@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ספירה לחופש הגדול</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(270deg, #00c6ff, #0072ff, #00ffcc);
+  background-size: 600% 600%;
+  animation: bgMove 10s ease infinite;
+  font-family: Arial;
+  color: white;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.box {
+  text-align: center;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px rgba(255,255,255,0.4);
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+#countdown {
+  font-size: 32px;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.1);}
+  100% {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>🏖️ ספירה לחופש הגדול 😎</h1>
+  <div id="countdown">טוען...</div>
+</div>
+
+<script>
+const target = new Date("2026-06-30T00:00:00+03:00").getTime();
+
+function update() {
+  const now = new Date().getTime();
+  const left = target - now;
+
+  if (left <= 0) {
+    document.getElementById("countdown").innerHTML = "🎉 החופש הגדול התחיל!!!";
+    return;
+  }
+
+  const d = Math.floor(left / (1000*60*60*24));
+  const h = Math.floor((left/(1000*60*60)) % 24);
+  const m = Math.floor((left/(1000*60)) % 60);
+  const s = Math.floor((left/1000) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    d + " ימים • " + h + " שעות • " + m + " דקות • " + s + " שניות";
+}
+
+update();
+setInterval(update, 1000);
+</script>
+
+</body>
+</html>
